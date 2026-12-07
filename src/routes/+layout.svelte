@@ -2,6 +2,7 @@
     import { page } from '$app/stores';
     import "../app.css";
     import pplayLogo from '$lib/static/pplay_christmas.png';
+    import Snowfall from '$lib/components/Snowfall.svelte';
     import { enhance } from '$app/forms';
 
 
@@ -18,6 +19,8 @@
     <link rel="icon" href={pplayLogo}>
     <title>Patrónplay</title>
 </svelte:head>
+
+<Snowfall />
 
 <nav 
     class="sticky top-0 z-50 w-full border-b bg-transparent border-transparent px-4 py-3"
@@ -117,7 +120,7 @@
 </nav>
 
 <main 
-    class="min-h-screen"   
+    class="relative z-10 min-h-screen"   
 >
     {@render children()}
 </main>
