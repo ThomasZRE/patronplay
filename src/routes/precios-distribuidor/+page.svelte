@@ -124,10 +124,12 @@
 
 <div class="text-center mt-4">
     <Heading tag="h1" class="mb-4 text-4xl font-extrabold lg:text-6xl text-white!">Servicios de Streaming</Heading>
-    <p class="mb-6 text-lg lg:text-xl text-gray-300!">Donde encuentras las mejores cuentas. Entrega inmediata</p>
+    <p class="mb-2 text-lg lg:text-xl text-gray-300! m-0">Donde encuentras las mejores cuentas. Entrega inmediata</p>
+    <p class="mb-4 text-base text-white">Feilz navidad y próspero <span class="rainbow">año nuevo!</span>🎄</p>
 </div>
 
-<div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-6 px-4 sm:px-10 md:px-20 py-10">
+<!-- grid grid-cols-3 gap-5  sm:px-10 md:px-20 py-10   sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-6 -->
+<div id=cards class="m-auto px-4 md:gap-x-20! lg:gap-x-30! lg:mx-[5rem]">
     {#each services as service} 
         <ServiceCard  
             userBalance={userBalance ?? NaN} 
@@ -143,3 +145,55 @@
         />
     {/each}
 </div>
+
+<style>
+    #cards {
+        display: grid;
+        gap: 2rem;
+        grid-template-columns:
+            repeat(auto-fit, minmax(150px, 1fr));
+        /*
+        margin-left: 5rem;
+        margin-right: 5rem;
+        */
+    }
+
+    /* Rainbow effect: paint a gradient behind the text and clip it to the glyphs */
+    .rainbow {
+        color: #f34f8c; /* fallback when background-clip: text is unsupported */
+    }
+
+    @supports ((-webkit-background-clip: text) or (background-clip: text)) {
+        .rainbow {
+            background-image: linear-gradient(
+                90deg,
+                #ff0040,
+                #ff8a00,
+                #ffe600,
+                #33ff57,
+                #00c2ff,
+                #7a5cff,
+                #ff00c8,
+                #ff0040
+            );
+            background-size: 200% auto;
+            background-clip: text;
+            -webkit-background-clip: text;
+            color: transparent;
+            -webkit-text-fill-color: transparent;
+            animation: rainbow-shift 4s linear infinite;
+        }
+    }
+
+    @keyframes rainbow-shift {
+        to {
+            background-position: 200% center;
+        }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+        .rainbow {
+            animation: none;
+        }
+    }
+</style>
