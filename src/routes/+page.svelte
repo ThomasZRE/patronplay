@@ -5,6 +5,8 @@
     import ServiceCard from "$lib/components/ServiceCard.svelte";
     import { prioritizeServices } from '$lib/servicePriority';
     import fbck_img from '$lib/static/img/background-popcorn.jpg';
+
+    /*
     import prime_img from '$lib/static/img/primevideo_hw.jpeg';
     import disney_premium from '$lib/static/img/disney_premium_hw.jpeg';
     import disney_estandar from '$lib/static/img/disney_estandar_hw.jpeg';
@@ -26,6 +28,8 @@
     import deezer_img from '$lib/static/img/deezer_hw.jpeg';
     import canva_img from '$lib/static/img/canva_hw.jpeg';
     import apple_img from '$lib/static/img/appletv_hw.jpeg';
+    */
+
 
 
     import { Heading } from 'flowbite-svelte';
@@ -34,6 +38,7 @@
 
 
     // Image dictionary
+    /*
     let img: Record<string, string> = {
         'Netflix': fbck_img, 
         'Disney Premium': disney_premium,
@@ -59,6 +64,7 @@
         'Canva Pro': canva_img,
         'Apple TV': apple_img
     };
+    */
 
     const por_chat = [
         'Canva Pro',
@@ -111,10 +117,21 @@
     let userBalance = $state(Number(user?.tokens ?? 0));
 
     // Show these services first, in this order (matched case-insensitively)
-    const SHOW_FIRST = ['ChatGPT Plus', 'Gemini Pro', 'CapCut Pro', 'Canva Pro'];
+    const SHOW_FIRST = ['ChatGPT Plus', 'Gemini Pro', 'Canva Pro']; //'CapCut Pro', 'Canva Pro'];
 
     // Prioritized copy of the CMS docs; anything not in SHOW_FIRST keeps its createdAt order
     let services = $derived(prioritizeServices(data.collection?.docs ?? [], SHOW_FIRST));
+
+    const sections = $derived([
+        {
+            title: 'Entrega automática',
+            items: services.filter((service) => !por_chat.includes(service.service))
+        },
+        {
+            title: 'Entrega por chat',
+            items: services.filter((service) => por_chat.includes(service.service))
+        }
+    ]);
     
     
 </script>
@@ -128,21 +145,27 @@
         <p class="mb-5 text-base text-white">Feliz navidad y próspero <span class="rainbow">año nuevo!</span>🎄</p>
     </div>
     
-    <!-- grid grid-cols-3 gap-5  sm:px-10 md:px-20 py-10   sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-6 -->
-    <div id=cards class="m-auto px-4 md:gap-x-20! lg:gap-x-30! lg:mx-[5rem]">
-        {#each services as service} 
-            <ServiceCard  
-                userBalance={userBalance ?? 0}
-                img={resolveServiceImage(service)} 
-                name={service.service} 
-                price={Number(service.price?.[userRole]) ?? 0}
-                userId={String(user.id)}
-                serviceId={String(service.id)}
-                stock={Number(service.stock ?? 0)}
-                description={service.description ?? ''}
-                visiting={false}
-                por_chat={por_chat.includes(service.service)}
-            />
+    <div class="space-y-12">
+        {#each sections as section (section.title)}
+            <section class="px-4 lg:mx-[5rem]">
+                <p class="mb-2 text-left text-white font-bold">{section.title}</p>
+                <div class="cards md:gap-x-20! lg:gap-x-30!">
+                    {#each section.items as service (service.id)}
+                        <ServiceCard
+                            userBalance={userBalance ?? 0}
+                            img={resolveServiceImage(service)}
+                            name={service.service}
+                            price={Number(service.price?.[userRole]) ?? 0}
+                            userId={String(user.id)}
+                            serviceId={String(service.id)}
+                            stock={Number(service.stock ?? 0)}
+                            description={service.description ?? ''}
+                            visiting={false}
+                            por_chat={por_chat.includes(service.service)}
+                        />
+                    {/each}
+                </div>
+            </section>
         {/each}
     </div>
 {:else}
@@ -152,15 +175,11 @@
 
 
 <style>
-    #cards {
+    .cards {
         display: grid;
         gap: 2rem;
         grid-template-columns:
             repeat(auto-fit, minmax(150px, 1fr));
-        /*
-        margin-left: 5rem;
-        margin-right: 5rem;
-        */
     }
 
     /* Rainbow effect: paint a gradient behind the text and clip it to the glyphs */
