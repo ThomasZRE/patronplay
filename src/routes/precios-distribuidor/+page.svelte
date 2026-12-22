@@ -78,6 +78,17 @@
     let services  = data.collection?.docs ?? [];
     //services = services.filter(service => service?.service !== 'DIRECTV GO');
 
+    let sections = $derived([
+        {
+            title: 'Entrega automática',
+            items: services.filter((service) => !por_chat.includes(service.service))
+        },
+        {
+            title: 'Entrega por chat',
+            items: services.filter((service) => por_chat.includes(service.service))
+        }
+    ]);
+
     let { user } = data;
 
     const FALLBACK_SERVICE_IMAGE = fbck_img;
@@ -129,25 +140,32 @@
 </div>
 
 <!-- grid grid-cols-3 gap-5  sm:px-10 md:px-20 py-10   sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-6 -->
-<div id=cards class="m-auto px-4 md:gap-x-20! lg:gap-x-30! lg:mx-[5rem]">
-    {#each services as service} 
-        <ServiceCard  
-            userBalance={userBalance ?? NaN} 
-            img={resolveServiceImage(service)}
-            name={service.service} 
-            price={Number(service.price?.[userRole]) ?? 0}
-            userId={String(user?.id || null)}
-            serviceId={String(service.id)}
-            stock={Number(service.stock ?? 0)}
-            description={service.description ?? ''}
-            visiting={visiting}
-            por_chat={por_chat.includes(service.service)}
-        />
+<div class="space-y-6">
+    {#each sections as section (section.title)}
+        <section class="px-4 lg:mx-[5rem]">
+            <p class="mb-2 text-left text-white font-bold">{section.title}</p>
+            <div class="cards md:gap-x-20! lg:gap-x-30!">
+                {#each section.items as service (service.id)}
+                    <ServiceCard
+                        userBalance={userBalance ?? NaN}
+                        img={resolveServiceImage(service)}
+                        name={service.service}
+                        price={Number(service.price?.[userRole]) ?? 0}
+                        userId={String(user?.id || null)}
+                        serviceId={String(service.id)}
+                        stock={Number(service.stock ?? 0)}
+                        description={service.description ?? ''}
+                        visiting={visiting}
+                        por_chat={por_chat.includes(service.service)}
+                    />
+                {/each}
+            </div>
+        </section>
     {/each}
 </div>
 
 <style>
-    #cards {
+    .cards {
         display: grid;
         gap: 2rem;
         grid-template-columns:
