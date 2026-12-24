@@ -150,7 +150,7 @@
             <section class="px-4 lg:mx-[5rem]">
                 <div class="tab-panel">
                     <div class="tab-header">
-                        <p class="tab-title">{section.title}</p>
+                        <p class="text-xl tab-title">{section.title}</p>
                         <div class="tab-line"></div>
                     </div>
                     <div class="cards md:gap-x-20! lg:gap-x-30!">
