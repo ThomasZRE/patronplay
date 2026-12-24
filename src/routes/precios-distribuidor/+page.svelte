@@ -135,7 +135,7 @@
 
 <div class="text-center mt-4">
     <Heading tag="h1" class="mb-4 text-4xl font-extrabold lg:text-6xl text-white!">Servicios de Streaming</Heading>
-    <p class="mb-2 text-lg lg:text-xl text-gray-300! m-0">Donde encuentras las mejores cuentas. Entrega inmediata</p>
+    <h class="mb-2 lg:text-2xl text-gray-300! m-0">Donde encuentras las mejores cuentas. Entrega inmediata</h>
     <p class="mb-4 text-base text-white">Feilz navidad y próspero <span class="rainbow">año nuevo!</span>🎄</p>
 </div>
 
