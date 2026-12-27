@@ -141,29 +141,34 @@
 {#if user}
     <div class="text-center mt-4">
         <Heading tag="h1" class="mb-4 text-4xl font-extrabold lg:text-6xl text-white!">Servicios de Streaming</Heading>
-        <p class="mb-2 text-lg lg:text-xl text-gray-300! m-0">Donde encuentras las mejores cuentas. Entrega inmediata</p>
+        <h class="mb-2 lg:text-2xl text-gray-300! m-0">Donde encuentras las mejores cuentas. Entrega inmediata</h>
         <p class="mb-5 text-base text-white">Feliz navidad y próspero <span class="rainbow">año nuevo!</span>🎄</p>
     </div>
     
     <div class="space-y-12">
         {#each sections as section (section.title)}
             <section class="px-4 lg:mx-[5rem]">
-                <p class="mb-2 text-left text-white font-bold">{section.title}</p>
-                <div class="cards md:gap-x-20! lg:gap-x-30!">
-                    {#each section.items as service (service.id)}
-                        <ServiceCard
-                            userBalance={userBalance ?? 0}
-                            img={resolveServiceImage(service)}
-                            name={service.service}
-                            price={Number(service.price?.[userRole]) ?? 0}
-                            userId={String(user.id)}
-                            serviceId={String(service.id)}
-                            stock={Number(service.stock ?? 0)}
-                            description={service.description ?? ''}
-                            visiting={false}
-                            por_chat={por_chat.includes(service.service)}
-                        />
-                    {/each}
+                <div class="tab-panel">
+                    <div class="tab-header">
+                        <p class="text-xl tab-title">{section.title}</p>
+                        <div class="tab-line"></div>
+                    </div>
+                    <div class="cards md:gap-x-20! lg:gap-x-30!">
+                        {#each section.items as service (service.id)}
+                            <ServiceCard
+                                userBalance={userBalance ?? 0}
+                                img={resolveServiceImage(service)}
+                                name={service.service}
+                                price={Number(service.price?.[userRole]) ?? 0}
+                                userId={String(user.id)}
+                                serviceId={String(service.id)}
+                                stock={Number(service.stock ?? 0)}
+                                description={service.description ?? ''}
+                                visiting={false}
+                                por_chat={por_chat.includes(service.service)}
+                            />
+                        {/each}
+                    </div>
                 </div>
             </section>
         {/each}
@@ -175,7 +180,43 @@
 
 
 <style>
+    /* Tab-style section: title sits on top of the panel border like an explorer tab */
+    .tab-panel {
+        position: relative;
+        /*border-left: 1px solid rgba(255, 255, 255, 0.08);*/
+        border-bottom: 3px solid rgba(255, 255, 255, 0.08);
+        border-radius: 0 0 0 6px;
+        padding: 0 1rem 1rem;
+        background: transparent;
+    }
+
+    .tab-header {
+        display: flex;
+        align-items: flex-end;
+        margin: 0 -1rem;
+    }
+
+    .tab-title {
+        padding: 0.35rem 0.9rem;
+        margin: 0;
+        border: 3px solid rgba(255, 255, 255, 0.08);
+        border-bottom: none;
+        border-radius: 6px 6px 0 0;
+        box-shadow: inset 0 2px 0 rgba(214, 138, 90, 0.55);
+        text-align: left;
+        color: #fff;
+        font-weight: 700;
+        background: transparent;
+    }
+
+    .tab-line {
+        flex: 1;    
+        height: 0;
+        border-bottom: 3px solid rgba(255, 255, 255, 0.08);
+    }
+
     .cards {
+        padding-top: 1.25rem;
         display: grid;
         gap: 2rem;
         grid-template-columns:
